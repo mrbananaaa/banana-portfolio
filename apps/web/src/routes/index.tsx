@@ -1,60 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import BaseLayout from "@/components/layouts/base-layout";
-import { GridCell } from "@/components/ui/grid/grid-cell";
-import { GridContainer } from "@/components/ui/grid/grid-container";
-import { AboutSection } from "@/features/landing/components/about";
-import { ContactSection } from "@/features/landing/components/contact";
-import { HeroSection } from "@/features/landing/components/hero";
-import { ShowcaseSection } from "@/features/landing/components/showcase";
-import { TechStackSection } from "@/features/landing/components/stack";
 
 export const Route = createFileRoute("/")({ component: Home });
 
 function Home() {
 	return (
 		<BaseLayout>
-			<GridContainer space="lg" className="flex min-h-300 flex-col">
-				<GridCell offset="both" id="hero" className="p-0.5" data-nav-section>
-					<HeroSection />
-				</GridCell>
-
-				<GridCell
-					offset="both"
-					id="about"
-					className="min-h-[80svh]"
-					data-nav-section
-				>
-					<AboutSection />
-				</GridCell>
-
-				<GridCell
-					offset="both"
-					id="stack"
-					className="h-[80svh] overflow-visible"
-					data-nav-section
-				>
-					<TechStackSection />
-				</GridCell>
-
-				<GridCell
-					offset="both"
-					id="showcase"
-					className="h-[80svh]"
-					data-nav-section
-				>
-					<ShowcaseSection />
-				</GridCell>
-
-				<GridCell
-					offset="both"
-					id="contact"
-					className="h-[80svh]"
-					data-nav-section
-				>
-					<ContactSection />
-				</GridCell>
-			</GridContainer>
+			<div className="px-[1.4svw] w-svw">
+				<div className="bg-foreground text-background h-[86svh] w-full flex justify-center items-center rounded-xl">
+					<div className="text-4xl flex gap-x-3 items-center font-semibold tracking-[-0.04em]">
+						Moved to:{" "}
+						<a
+							href="https://mrbananaaa.dev"
+							className="text-2xl block text-blue-700 bg-background px-4 py-2 rounded-lg hover:text-foreground! underline hover:bg-primary! transition-colors duration-300"
+						>
+							https://mrbananaaa.dev
+						</a>
+					</div>
+				</div>
+			</div>
 		</BaseLayout>
 	);
 }

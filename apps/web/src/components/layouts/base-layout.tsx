@@ -4,7 +4,6 @@ import { useScrolled } from "@/hooks/use-scrolled";
 import { cn } from "@/lib/utils";
 
 import { LandingAnimation } from "../ui/landing-animation";
-import FooterSection from "./footer";
 import LandingHeader from "./landing-header";
 import { ScrollProvider } from "./providers/scroll-provider";
 
@@ -42,7 +41,7 @@ const BaseLayout = ({ children, className, ...props }: BaseLayoutProps) => {
 			<div
 				{...props}
 				className={cn(
-					`${IS_DEV ? "debug-screens" : ""} relative flex min-h-dvh w-full z-10 flex-col`,
+					`${IS_DEV ? "debug-screens" : ""} relative flex min-h-dvh w-svw z-10 flex-col`,
 					className,
 				)}
 			>
@@ -51,11 +50,7 @@ const BaseLayout = ({ children, className, ...props }: BaseLayoutProps) => {
 				<ScrollProvider>
 					<div id="smooth-wrapper">
 						<div id="smooth-content">
-							<main className="relative flex-1 py-28">{children}</main>
-
-							<footer className="w-full bg-foreground text-background">
-								<FooterSection />
-							</footer>
+							<main className="relative flex-1 pt-28">{children}</main>
 						</div>
 					</div>
 				</ScrollProvider>
